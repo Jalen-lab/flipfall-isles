@@ -1,0 +1,27 @@
+/* The page is only a frame for the canvas: it keeps the 16:9 view crisp and centred, whatever
+   the window size, and leaves the drawing entirely to render.js. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070b18;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: #4a9de0;
+  cursor: crosshair;
+  image-rendering: auto;
+}
